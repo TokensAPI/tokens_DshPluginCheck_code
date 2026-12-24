@@ -26,6 +26,17 @@ const BASE = {
   dsh: { bundle: { patch: './cordis.patch.yml' } },
 }
 
+test('M8 uses the desktop host Node ranges including both lower bounds', () => {
+  const warnings = node => checkManifestFields({ ...BASE, engines: { node } }, '0.3.0-rc.3')
+    .filter(finding => finding.rule === 'M8-node-engines')
+  for (const version of ['^22.19.0', '24.22.2', '25.x', '26.13.0']) {
+    assert.equal(warnings(version).length, 1, version)
+  }
+  for (const version of ['24.22.3', '24.x', '26.13.1', '>=27', '>=22']) {
+    assert.deepEqual(warnings(version), [], version)
+  }
+})
+
 function rules(result, level) {
   return result.findings.filter(finding => finding.level === level).map(finding => finding.rule)
 }

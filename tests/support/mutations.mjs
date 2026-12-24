@@ -53,7 +53,7 @@ export const MUTATIONS = {
   'stale-node-engines': {
     description: 'M8 照抄的宿主 engines.node 漂了(抄件过时的形状)',
     file: 'lib/contract.mjs',
-    find: "export const HOST_NODE_ENGINES = '^22.19.0 || >=24.0.0'",
+    find: "export const HOST_NODE_ENGINES = '^24.22.3 || >=26.13.1'",
     replace: "export const HOST_NODE_ENGINES = '^20.0.0'",
     expectRed: ['HOST-10'],
   },

@@ -289,9 +289,9 @@ registry 路径根本没有文件;M13 还更窄一层,`tests/` 按惯例被 `fil
 
 ### M8-node-engines / M9-license
 
-- **warning**:`engines.node` 未声明(宿主跑在 Node 22+)、`license` 未声明。
+- **warning**:`engines.node` 未声明(宿主版本范围见下行)、`license` 未声明。
 - **warning**:`engines.node` 声明了但不是合法范围,或与宿主的
-  `^22.19.0 || >=24.0.0` **无交集** —— 包管理器会在安装阶段报 unsupported engine。
+  `^24.22.3 || >=26.13.1` **无交集** —— 包管理器会在安装阶段报 unsupported engine。
 - 都是发布卫生问题,不影响能不能装,所以都不判死。
 
 ### M10-secrets — 别把凭据发上去
@@ -586,7 +586,7 @@ S4 之所以要在子进程里做,是因为它**真的执行插件代码**:顶�
 | M6 | 全仓搜 `dsh.engine` 有没有被真正读取(2.0.18 仍然无人读;上游读的是另一个字段 `engines.dsh`,见 M17) | 一旦上游开始强制 → 「未声明」从 warning 升 error |
 | M7 | `app-boot/src/plugin-compatibility.ts` → `evaluatePluginCompatibility` 还在不在、名字过滤与 `workspace:`/空范围的口径有没有变、`compatibility-preflight.ts` 是停用还是改成别的处置;宿主提供的 `@deepseek-ai/dsh*` 版本;`@deepseek-ai/cordis` 是否并入同一条版本线;**DSH 是否进了 1.x** | 硬拦的触发版本变了 → 改 `PEER_GATE_SINCE`;名字过滤变了 → 同步 `isGatedPeer`;处置从「停用」变成别的 → 重判级别与措辞;版本变了只需更新 `CONTRACT.runtimes`;版本线合并 → 改 `isRuntimeVersioned`;上界口径由 `nextMajorFloor` 从目标运行时算出,进 1.x 后自动抬到 `2.0.0-0`,只需复核这条口径是否仍然是用户要的 |
 | M17 | 同一个 `plugin-compatibility.ts` → `unmetRequirements` 的两段结构还在不在:`engines.dsh` 是否仍优先于 peer、`satisfies()` 的空范围条件、`workspace:` 等价是否扩大到 `engines.dsh`、形状错误是抛还是忽略;`PluginCompatibility` 里未满足项的字段名 | 优先级反转或字段改名 → 改 `readEnginesDsh` 与 `peersDecideCompatibility`;生效版本变了 → 改 `ENGINES_GATE_SINCE`;`workspace:` 开始对 `engines.dsh` 也等价 → 去掉那条 error;字段再改名 → 对拍用例里两个名字都要认 |
-| M8/M9 | 宿主 `engines.node`(现为 `^22.19.0 \|\| >=24.0.0`,记在 `HOST_NODE_ENGINES`)、上架元数据要求 | 宿主 Node 区间变化 → 同步常量 |
+| M8/M9 | 宿主 `engines.node`(现为 `^24.22.3 \|\| >=26.13.1`,记在 `HOST_NODE_ENGINES`)、上架元数据要求 | 宿主 Node 区间变化 → 同步常量 |
 | M10 | 无上游依赖(发布卫生) | 基本不用改 |
 | M11 | `vendor/loader/src/config/group.ts:64`(duplicate id 抛出)、`tree.ts:8`(`EntryTree.sep`)、`dsh-plugin-desktop/src/profile.ts:633-646` → `assertUniqueEntryIds`、`desktop-market.ts:28-39` → `DESKTOP_MARKET_IDENTITIES` | 分隔符或保留 id 集合变化 → 同步 `RESERVED_ROW_IDS` / `RESERVED_ROW_NAMES`;唯一性作用域改成全局 → 改 `checkRowIdentity` 的按层逻辑 |
 | M12 | `packages/client/modules/src/client/manifest.ts:161` → `parseDshClient`;`:189` → `exactPackageSpecifier`;`:206` → `stripClientSuffix`;`index.ts:195` → `clientExportOf`;`index.ts:490-530` → `external` 的两种语义;`packages/util/package-manifest/src/types.ts:81-94` → `DshClientManifest` | 字段全集或接受形状变化 → 同步 `lib/client-check.mjs`;`external` 允许的形状变化 → 跟着调级别(放宽判死会误报合格插件,收紧漏判才会放行坏包) |

@@ -44,7 +44,7 @@ npx @tokensapi/dsh-plugin-check --package @scope/name@1.2.3 --runtime 0.2.0-rc.2
 | M5-row-scope | error | 补丁行只能指向本包(或其子路径) | 插件行劫持挂载其他包 |
 | M6-engine | error/warning | `dsh.engine` 声明目标运行时 SemVer 范围;与 `--runtime` 不相交为 error(未声明为 warning——这是插件自己的约定字段,上游任何版本都不读它) | 声明与目标运行时自相矛盾 |
 | M7-peer-range | error/warning | 核心 peer(`@deepseek-ai/cordis*`、`@deepseek-ai/dsh*`)的范围必须合法;`dsh-*` 的范围应包含目标运行时;上界卡在 0.x 小版本上(如 `<0.3.0-0`)给 warning 提示放宽到 `<1.0.0-0` | 范围写坏则受控安装装不出来;不含目标运行时则宿主升级后接口错配;窄上界会在内核升小版本时把契约全绿的插件挡在加载前,只能为改一行声明重发一版 |
-| M8-node-engines | warning | 建议声明 `engines.node`,且要与宿主的 `^22.19.0 \|\| >=24.0.0` 有交集 | 语法/API 不可用;无交集则安装阶段报 unsupported engine |
+| M8-node-engines | warning | 建议声明 `engines.node`,且要与宿主的 `^24.22.3 \|\| >=26.13.1` 有交集 | 语法/API 不可用;无交集则安装阶段报 unsupported engine |
 | M9-license | warning | 建议声明 license | 分发合规 |
 | M10-secrets | error/warning | 发布内容不得包含 `.env`、私钥等凭据样式文件 | 凭据泄露 |
 | M11-row-identity | error | 补丁行 `id` 同层不得重复、不得含 `:`、不得占用宿主保留 id(`settings`、`web-runtime` 等) | **重复 id 会让用户整个 Desktop 起不来**;而市场安装装完从不重新解析补丁、也没有回滚,一路绿灯装上、下次开机才炸 |
